@@ -11,8 +11,8 @@ const Product = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const response = await productApi.show();
-        setProduct(response.data);
+        const product = await productApi.show();
+        setProduct(product);
       } catch (error) {
         console.error("Error fetching product data: ", error);
       } finally {
@@ -31,8 +31,8 @@ if(isLoading){
 if(!product){
   return <Typography className="p-6">Could not load product.</Typography>;
 }
-const {name,description,mrp,offer_price,image_urls,image_url} = product;
-const totalDiscount = mrp-offer_price;
+const {name,description,mrp,offerPrice,imageUrls,imageUrl} = product;
+const totalDiscount = mrp-offerPrice;
 const discountPercentage = ((totalDiscount/mrp)*100).toFixed(2);
 
 
@@ -45,8 +45,8 @@ const discountPercentage = ((totalDiscount/mrp)*100).toFixed(2);
     <div className="flex gap-4 mt-6">
       <div className="w-2/5">
         <div className="flex justify-center gap-16">
-          {isNotNil(image_urls)?
-          (<Carousel title={name} imageUrls={append(image_url, image_urls)} />):(<img alt={name} className="w-48" src={image_url}/>
+          {isNotNil(imageUrls)?
+          (<Carousel title={name} imageUrls={append(imageUrl, imageUrls)} />):(<img alt={name} className="w-48" src={imageUrl}/>
           )}
         </div>
       </div>
@@ -54,7 +54,7 @@ const discountPercentage = ((totalDiscount/mrp)*100).toFixed(2);
       <div className="w-3/5 space-y-4">
         <Typography>{description}</Typography>
         <Typography>MRP: ${mrp.toFixed(2)}</Typography>
-        <Typography className="font-semibold">Offer price: ${offer_price.toFixed(2)}</Typography>
+        <Typography className="font-semibold">Offer price: ${offerPrice.toFixed(2)}</Typography>
         <Typography className="font-semibold text-green-600">{discountPercentage}% off</Typography>
       </div>
     </div>
