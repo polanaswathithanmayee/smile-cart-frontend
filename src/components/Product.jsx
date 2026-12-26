@@ -3,6 +3,7 @@ import axios from "axios";
 import {useEffect,useState} from "react";
 import {Typography,Spinner} from "neetoui";
 import {isNotNil,append} from "ramda";
+import productApi from "../apis/product";
 
 const Product = () => {
   const [isLoading,setIsLoading]=useState(true);
@@ -10,9 +11,7 @@ const Product = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const response = await axios.get(
-          "https://smile-cart-backend-staging.neetodeployapp.com/products/infinix-inbook-2"
-        );
+        const response = await productApi.show();
         setProduct(response.data);
       } catch (error) {
         console.error("Error fetching product data: ", error);
