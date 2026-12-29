@@ -1,5 +1,5 @@
 import axios from "axios";
-import {keysToCamelCase} from "neetocist";
+import {keysToCamelCase} from "@bigbinary/neeto-cist";
 
 const transformResponseKeysToCamelCase = response =>{
     if(response.data){

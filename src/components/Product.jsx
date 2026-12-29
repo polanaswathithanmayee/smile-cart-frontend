@@ -1,5 +1,5 @@
 import Carousel from "./Carousel";
-import axios from "axios";
+// import axios from "axios";
 import {useEffect,useState} from "react";
 import {Typography,Spinner} from "neetoui";
 import {isNotNil,append} from "ramda";
