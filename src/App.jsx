@@ -1,18 +1,18 @@
-import {Link,Route,NavLink} from "react-router-dom";
-import Home from "./components/Home";
+import {Redirect,Route,NavLink} from "react-router-dom";
+import ProductList from "./components/ProductList";
 import Product from "./components/Product";
 import { Switch } from "react-router-dom/cjs/react-router-dom.min";
-import PageNotFound from "./components/PageNotFound";
+import PageNotFound from "./components/commons/PageNotFound";
 
 const App = () =>(
     <>
         <div className="flex space-x-2">
-            <NavLink exact activeClassName="underline font-bold" to="/">Home</NavLink>
-            <NavLink exact activeClassName="underline font-bold" to="/product">Product</NavLink>
+            
         </div>
         <Switch>
-            <Route exact component={Product} path="/product"/>
-            <Route exact component={Home} path="/"/>
+            <Route exact component={ProductList} path="/products"/>
+            <Route exact component={Product} path="/product/:slug"/>
+            <Redirect exact from="/" to="/products"/>
             <Route component={PageNotFound} path="*"/>
         </Switch>
     </> 
